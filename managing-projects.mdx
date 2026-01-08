@@ -1,0 +1,140 @@
+---
+title: Managing Projects and Documentation
+description: Learn how to structure, update, and maintain your project documentation within the platform.
+---
+
+## Overview
+
+Manage your projects efficiently in JE ProdigalSon Documentation. You create new projects, apply templates, edit documents with rich formatting, export content for sharing, and archive old projects to keep your workspace organized. Follow these guides to streamline your workflow.
+
+<Columns cols={2}>
+  <Card title="Quick Setup" icon="rocket" href="#project-setup">
+    Set up a project in under 2 minutes.
+  </Card>
+  <Card title="Best Practices" icon="book-open" href="#best-practices">
+    Tips for long-term maintenance.
+  </Card>
+</Columns>
+
+## Project Setup and Templates
+
+Start by creating a new project from the dashboard.
+
+<Steps>
+  <Step title="Create Project" icon="plus">
+    Click the `New Project` button. Enter a name like `My API Docs` and select a description.
+  </Step>
+  <Step title="Choose Template" icon="file-text">
+    Select from built-in templates:
+
+    - API Documentation
+    - User Guide
+    - Changelog
+
+    Customize fields like `{projectId}` and `{version}`.
+  </Step>
+  <Step title="Initialize Docs" icon="upload">
+    Upload your initial files or use the auto-generated structure.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use templates to enforce consistent structure across teams.
+</Callout>
+
+## Editing and Formatting Documents
+
+Edit documents in visual or markdown mode. Switch seamlessly between them.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+    Drag-and-drop components like images and tables. Format text with bold, italics, and lists.
+  </Tab>
+  <Tab title="Markdown Editor" icon="code">
+    Write raw MDX for advanced layouts.
+
+````mdx
+<Callout kind="info">
+  This is a nested callout.
+</Callout>
+````
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Example API call in docs
+  const response = await fetch('https://api.example.com/projects', {
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+  });
+  ```
+  ```python
+  # Python example
+  import requests
+  response = requests.get('https://api.example.com/projects',
+                         headers={'Authorization': f'Bearer {YOUR_API_KEY}'})
+  ```
+</CodeGroup>
+
+## Exporting and Sharing Options
+
+Export your documentation in multiple formats for distribution.
+
+| Format     | Use Case                  | Includes Navigation |
+|------------|---------------------------|---------------------|
+| PDF        | Printable guides          | Yes                 |
+| HTML       | Web hosting               | Yes                 |
+| Markdown   | GitHub repos              | No                  |
+| ZIP        | Full project backup       | Yes                 |
+
+<Columns cols={3}>
+  <Card title="Share Link" icon="share-2" href="#">
+    Generate public read-only links.
+  </Card>
+  <Card title="Embed Code" icon="code" href="#">
+    Copy `{embedCode}` for websites.
+  </Card>
+  <Card title="API Export" icon="api" href="#">
+    Fetch via `https://api.example.com/export/{projectId}`.
+  </Card>
+</Columns>
+
+## Archiving and Cleanup
+
+Regularly archive inactive projects to optimize performance.
+
+<Steps>
+  <Step title="Review Activity" icon="activity">
+    Check last edited date in project list.
+  </Step>
+  <Step title="Archive Project" icon="archive">
+    Select project > Actions > `Archive`. Access via `https://dashboard.example.com/archived`.
+  </Step>
+  <Step title="Delete Permanently" icon="trash-2">
+    From archived view, choose `Delete`.
+  </Step>
+</Steps>
+
+<Callout kind="danger">
+  Deleting removes all data permanently. Export first.
+</Callout>
+
+<Expandable title="Advanced Cleanup Tips" default-open="false">
+  Use the API for bulk operations:
+
+  ```bash
+  curl -X POST https://api.example.com/projects/bulk-archive \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -d '{"projectIds": ["proj-123", "proj-456"]}'
+  ```
+
+  Schedule cleanups via webhooks at `https://your-webhook-url.com/cleanup`.
+</Expandable>
+
+## Best Practices
+
+- Version control your docs with Git integration.
+- Use `{tags}` like `["draft", "published"]` for organization.
+- Review exports before sharing to ensure `{sensitiveData}` is redacted.
+
+This approach keeps your documentation scalable and maintainable.

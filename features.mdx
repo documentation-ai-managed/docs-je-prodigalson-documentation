@@ -1,0 +1,119 @@
+---
+title: Core Features
+description: Explore the essential capabilities of JE ProdigalSon for managing documentation, including collaboration and search tools.
+---
+
+## Overview
+
+JE ProdigalSon provides powerful tools to organize, collaborate on, search, and customize your documentation spaces. You create structured workspaces with folders, enable real-time editing with version history, tag content for quick discovery, and tailor spaces to your team's needs. These features streamline documentation workflows for teams of any size.
+
+<Columns cols={2}>
+  <Card title="Organize with Folders" icon="folder" href="#document-organization">
+    Structure your docs hierarchically for easy navigation.
+  </Card>
+  <Card title="Collaborate Seamlessly" icon="users" href="#collaboration">
+    Edit together with version control and comments.
+  </Card>
+  <Card title="Powerful Search" icon="search" href="#search-tagging">
+    Find content instantly using tags and full-text search.
+  </Card>
+  <Card title="Customize Spaces" icon="settings" href="#customization">
+    Adapt interfaces and permissions to your workflow.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+Organize your documentation using nested folders and spaces. You create a space for each project, then add folders for categories like API references, guides, and changelogs. Drag and drop pages between folders to maintain structure.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Navigate to the dashboard and click "New Space". Enter a name like "Project Docs".
+  </Step>
+  <Step title="Add Folders" icon="folder-plus">
+    Inside the space, select "New Folder". Name it "Guides" or "References".
+  </Step>
+  <Step title="Move Pages" icon="move">
+    Drag pages from the sidebar to reorganize. Folders support unlimited nesting.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like "01-Introduction.mdx" for auto-sorting.
+</Callout>
+
+## Collaboration and Version Control
+
+Invite team members to collaborate in real time. You assign roles like Editor or Viewer, track changes with version history, and resolve conflicts automatically.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    From space settings, add emails. New users receive invite links.
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    Click "History" on any page to view diffs and restore versions.
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Highlight text and add threaded comments for feedback.
+  </Tab>
+</Tabs>
+
+For programmatic access, use the API to manage permissions:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/spaces/{spaceId}/collaborators', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+    body: JSON.stringify({ email: 'user@example.com', role: 'editor' })
+  });
+  ```
+  ```python
+  import requests
+  response = requests.post(
+      'https://api.example.com/v1/spaces/{spaceId}/collaborators',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'},
+      json={'email': 'user@example.com', 'role': 'editor'}
+  )
+  ```
+</CodeGroup>
+
+## Search and Tagging Functionality
+
+Search across all spaces with full-text indexing and tags. You apply tags like `#api` or `#guide` during editing, then filter results dynamically.
+
+| Feature | Description | Example Use |
+|---------|-------------|-------------|
+| Full-Text Search | Matches titles, content, and metadata | "authentication flow" |
+| Tag Filtering | Click tags in sidebar to narrow results | `#security`, `#v2.0` |
+| Advanced Filters | Combine by space, folder, or date | Updated > last week |
+
+<Callout kind="info">
+  Tags sync across spaces, enabling cross-project discovery.
+</Callout>
+
+## Customization Options for Spaces
+
+Tailor spaces with themes, permissions, and layouts. You configure sidebar menus, set default templates, and integrate custom CSS.
+
+<ExpandableGroup>
+  <Expandable title="Theme Customization" default-open="true">
+    In space settings, select colors (brand: `#3B82F6`) and fonts. Preview changes live.
+  </Expandable>
+  <Expandable title="Permission Granularity">
+    Define rules per folder: read-only for public, edit for team leads.
+  </Expandable>
+  <Expandable title="API Integrations">
+    Connect webhooks for notifications on page updates.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[User Edits Page] --> B[Auto-Version]
+    B --> C[Search Index Update]
+    C --> D[Tag Sync]
+    D --> E[Collaborators Notified]
+```
+
+These features make JE ProdigalSon your central hub for scalable documentation. Start by creating a space today.
